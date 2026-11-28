@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="referrer" content="no-referrer">
+  <title>Rezerwacja sali</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 24px 16px; background: #f4f5f7; color: #1f2328;
+           font: 15px/1.5 -apple-system, "Segoe UI", Roboto, Arial, sans-serif; }
+    .card { max-width: 460px; margin: 0 auto; background: #fff; border-radius: 12px;
+            padding: 24px; box-shadow: 0 1px 3px rgba(0,0,0,.08); }
+    .logo { display: block; height: 60px; width: auto; margin: 0 auto 20px; }
+    h1 { font-size: 20px; margin: 0 0 4px; }
+    .room { color: #656d76; margin: 0 0 20px; min-height: 1.5em; }
+    dl { display: grid; grid-template-columns: max-content 1fr; gap: 6px 16px; margin: 0 0 20px; }
+    dt { color: #656d76; }
+    dd { margin: 0; font-weight: 500; }
+    #msg { margin: 0 0 20px; padding: 12px 14px; border-radius: 8px; background: #f6f8fa; }
+    #msg.ok  { background: #dafbe1; color: #116329; }
+    #msg.err { background: #ffebe9; color: #a40e26; }
+    button { width: 100%; padding: 12px; border: 0; border-radius: 8px; background: #cf222e;
+             color: #fff; font-size: 15px; font-weight: 600; cursor: pointer; }
+    button:disabled { opacity: .6; cursor: default; }
+    .link { display: block; margin-top: 16px; text-align: center; color: #0969da; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <img class="logo" alt="Verdano" src="data:image/jpeg;base64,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">
+    <h1>Rezerwacja sali</h1>
+    <p class="room" id="room"></p>
+
+    <dl id="details" hidden>
+      <dt>Spotkanie</dt><dd id="title"></dd>
+      <dt>Termin</dt><dd><span id="date"></span>, <span id="start"></span> - <span id="end"></span></dd>
+      <dt>Status</dt><dd id="status"></dd>
+    </dl>
+
+    <p id="msg">Wczytywanie rezerwacji…</p>
+    <button id="btn" type="button" hidden></button>
+    <a class="link" id="site" href="#">Kalendarz sal</a>
+  </div>
+
+  <noscript><p style="text-align:center">Ta strona wymaga włączonej obsługi JavaScript.</p></noscript>
+
+  <script>
+    /***** KONFIG – adresy Web App (…/exec) obu sal *****/
+    var API = {
+      '1': 'https://script.google.com/macros/s/AKfycbyFIE-0Pqb8IaiVGo0mF0RgEPUkn2KfZ201VFMpQD76Uunz7DWpaygIYX1yQOIwas4q/exec',
+      '2': 'WKLEJ_URL_SALI_2'
+    };
+    var SITE_URL = 'https://sites.google.com/view/rezerwacje-sale-konferencyjne/strona-g%C5%82%C3%B3wna';
+    /****************************************************/
+
+    (function () {
+      var $ = function (id) { return document.getElementById(id); };
+      var msg = $('msg'), btn = $('btn');
+      $('site').href = SITE_URL;
+
+      function show(text, cls) { msg.textContent = text; msg.className = cls || ''; }
+      function fail() { btn.hidden = true; show('Nie udało się połączyć z systemem rezerwacji. Odśwież stronę za chwilę.', 'err'); }
+
+      var q = new URLSearchParams(location.search);
+      var s = q.get('s') || '', t = (q.get('t') || '').trim();
+      var api = Object.prototype.hasOwnProperty.call(API, s) ? API[s] : '';
+      if (!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(api) ||
+          !/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(t)) {
+        show('Link jest niekompletny. Użyj linku z maila potwierdzającego rezerwację.', 'err');
+        return;
+      }
+
+      // credentials: 'omit' – bez ciasteczek Google, więc liczba zalogowanych kont nie ma znaczenia
+      fetch(api + '?api=view&t=' + encodeURIComponent(t), { credentials: 'omit', cache: 'no-store' })
+        .then(function (r) { return r.json(); })
+        .then(function (v) {
+          $('room').textContent = v.room || '';
+          if (v.siteUrl) $('site').href = v.siteUrl;
+          if (v.title) {
+            $('title').textContent = v.title; $('date').textContent = v.date;
+            $('start').textContent = v.start; $('end').textContent = v.end;
+            $('status').textContent = v.statusLabel || '—';
+            $('details').hidden = false;
+          }
+          show(v.message || '');
+          if (v.action) {
+            btn.textContent = v.actionLabel; btn.hidden = false;
+            btn.onclick = function () {
+              btn.disabled = true; btn.textContent = 'Przetwarzanie…';
+              fetch(api, { method: 'POST', credentials: 'omit', cache: 'no-store',
+                           body: JSON.stringify({ t: t, a: v.action }) })
+                .then(function (r) { return r.json(); })
+                .then(function (r) {
+                  btn.hidden = true;
+                  show(r && r.message ? r.message : 'Nieznana odpowiedź serwera.', r && r.ok ? 'ok' : 'err');
+                  if (r && r.ok && r.status) $('status').textContent = r.status;
+                  if (r && r.ok && r.end) $('end').textContent = r.end;
+                })
+                .catch(fail);
+            };
+          }
+        })
+        .catch(fail);
+    })();
+  </script>
+</body>
+</html>
